@@ -25,7 +25,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 
 // NewMeta advertises kind:resource + the plugin's self-contained CUE schema (via sdk.NewMeta → BuildCapabilities).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.176.3206",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "kind", Word: "resource", InputDef: "#ResourceInput"}},
 		schemaFS)
 }
