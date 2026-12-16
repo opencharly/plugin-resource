@@ -1,11 +1,11 @@
 plugin-resource:
     candy:
         description: |-
-            The `resource` plugin KIND relocated into a candy: a KIND provider dispatching
-            via the pb Invoke(OpLoad) envelope (decode the authored `resource:` entity into
-            its core spec type, re-marshal as canonical JSON). Serves itself in BOTH
-            placements (compiled-in OR out-of-process) like the matching/exampleprobe
-            verbs + the init kind — no kit contract needed (kinds are pb-shape).
+            The `resource` plugin KIND: the `resource` word served over the method table —
+            its `resolve` row answers the authored `resource:` entity canonicalised through
+            spec.Resource and the de-type request projected into the arbiter's
+            ResolvedResource. The gate def imports the contract's #Resource. Serves itself
+            in BOTH placements (compiled-in OR out-of-process).
         plugin:
             source: github.com/opencharly/plugin-resource/candy/plugin-resource
             providers:

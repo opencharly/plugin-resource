@@ -1,19 +1,19 @@
 # plugin-resource
 
-The `resource` plugin kind for OpenCharly — decode of the authored `resource:`
-entity.
+The `resource` plugin kind for OpenCharly — the authored `resource:` entity
+(exclusive host-resource tokens for GPU arbitration).
 
-`plugin-resource` is a **kind provider** that dispatches via the
-`pb Invoke(OpLoad)` envelope: it decodes the authored `resource:` node into its
-core spec type and re-marshals it as canonical JSON. It serves itself in **both**
-placements (compiled-in or out-of-process) — kinds are pb-shape, so no kit
-contract is needed.
+`plugin-resource` is a **kind provider** serving the `resolve` row of the method
+table: an authored `resource:` entity canonicalised through `spec.Resource`, and
+the de-type request projected into the `ResolvedResource` the GPU arbiter
+consumes. Its gate def imports the contract's `#Resource`. It serves itself in
+**both** placements (compiled-in or out-of-process).
 
 ## What it provides
 
 | Capability | Surface |
 |---|---|
-| `kind:resource` | decode of the authored `resource:` entity (the `resource:` kind) |
+| `kind:resource` | `resolve` for the authored `resource:` entity (the `resource:` kind) |
 
 ## How to use it
 
@@ -25,9 +25,10 @@ Compose the plugin candy where a box or deploy authors a `resource:` node:
 
 ## Layout
 
-- `candy/plugin-resource/` — the plugin module: `plugin.go` (the kind provider +
-  `NewMeta()`), `resolve.go` (the entity decode), `schema/resource.cue`,
-  `params/cue_types_gen.go`, `cmd/serve/main.go`.
+- `candy/plugin-resource/` — the plugin module: `plugin.go` (the kind server +
+  `NewMeta()`), `resolve.go` (the de-type projection), `schema/resource.cue`
+  (imports the contract's `#Resource`), `params/cue_types_gen.go`,
+  `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
