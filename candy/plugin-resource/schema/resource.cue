@@ -1,29 +1,13 @@
-// The BUILT-IN `resource` plugin's OWN CUE schema — the typed input for the `resource`
-// KIND (exclusive host-resource tokens for GPU arbitration, formerly a core `resource:`
-// kind decoded into the typed core map uf.Resource). SINGLE SOURCE for this plugin's
-// params, used two ways (the same contract the package-group/agent/module/sidecar/
-// distro/builder/init plugins and core `spec` use):
-//
-//  1. GENERATE the Go param struct — the schema→Go pipeline concatenates this file
-//     under a `package params` + `@go(params)` header and generates the Go struct from
-//     it → ../params/cue_types_gen.go. Never hand-edit the generated file.
-//  2. VALIDATE authored input AT RUNTIME — served over Describe (InProcTransport),
-//     spliced base ++ plugin, every authored `resource:` body validated against
-//     #ResourceInput BEFORE runPluginKind dispatches.
-//
-// SELF-CONTAINED: the core #Resource (schema/resource.cue) references NO _common.cue
-// def, so this is a verbatim reproduction with the inner #GpuSelector renamed
-// #RsGpuSelector (prefix #Rs) and the @go() annotation dropped (CORE codegen only). The
-// plugin's Invoke canonicalises the body back through the core spec.Resource type (which
-// ResourceDef aliases and the GPU-arbitration code consumes via the Resources()
-// accessor). Both shapes valid: `{}` (bare arbitration token) and `{gpu: {vendor: …}}`
-// (selector token). NAME: the entity name is the node KEY, never a body field.
-#ResourceInput: {
-	gpu?: #RsGpuSelector
-}
+package schema
 
-// vendor required + non-empty; NOT regex-pinned (normalizePCIVendor accepts
-// "10DE"/"0X10de"/"0x10de" — a strict regex would reject Go-valid input).
-#RsGpuSelector: {
-	vendor: string & !=""
-}
+// resource.cue — the `resource:` kind's authored body IS the contract's #Resource.
+//
+// The definition has one home (D-SCH-2, D-PAT-2): this package imports the `spec` module and
+// restates nothing, so a field the contract adds, renames or retires reaches this gate the
+// moment the plugin's module pin moves — there is no copy to keep in step, and no parity test
+// is needed to keep one honest.
+
+import "github.com/opencharly/spec/schema"
+
+// #ResourceInput — the `resource:` node's body, under the contract's own definition.
+#ResourceInput: schema.#Resource

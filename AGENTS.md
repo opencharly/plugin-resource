@@ -10,10 +10,11 @@ Canonical files:
 
 - `candy/plugin-resource/charly.yml` — the `plugin-resource:` candy entity
   (`plugin:` block, `plan:` check).
-- `candy/plugin-resource/plugin.go` — the kind provider (`Invoke(OpLoad)` +
-  `NewMeta()`).
-- `candy/plugin-resource/resolve.go` — the authored `resource:` entity decode.
-- `candy/plugin-resource/schema/resource.cue` — the self-contained schema.
+- `candy/plugin-resource/plugin.go` — the kind server (`NewServer()` +
+  `Resolve()` + `NewMeta()`).
+- `candy/plugin-resource/resolve.go` — the de-type projection (`ResolvedResource`).
+- `candy/plugin-resource/schema/resource.cue` — the gate def importing the
+  contract's `#Resource`.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
@@ -41,9 +42,9 @@ Canonical files:
 ## Modify this repo
 
 - Edit the `plugin-resource:` candy entity, the Go source, and
-  `schema/resource.cue` **together** — the schema is the single source for the
-  `params/` struct, so a field change not mirrored in the schema desyncs the
-  generated types.
+  `schema/resource.cue` **together** — the schema imports the contract's
+  `#Resource`, and `params/cue_types_gen.go` regenerates from it with
+  `charly candy params plugin-resource`.
 - The provider serves **both** placements (compiled-in or out-of-process); do not
   describe it as one or the other.
 
